@@ -1,0 +1,45 @@
+{
+  "name": "opencode-toolprune",
+  "version": "0.1.0",
+  "description": "Evidence-based tool pruning for opencode: drop loaded-but-unused tool schemas from every outgoing model call, TokenEconomizer-style.",
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "tool-pruning",
+    "tokens",
+    "tokeneconomizer"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=23.6"
+  },
+  "bin": {
+    "opencode-toolprune": "./bin/opencode-toolprune.ts"
+  },
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "files": [
+    "src",
+    "bin",
+    "toolprune.schema.json",
+    "README.md",
+    "LICENSE",
+    "docs"
+  ],
+  "scripts": {
+    "test": "node --test test/",
+    "typecheck": "tsc --noEmit",
+    "verify": "bash scripts/verify.sh",
+    "smoke": "SMOKE=1 node --experimental-strip-types scripts/smoke.ts"
+  },
+  "devDependencies": {
+    "@opencode/plugin": "2.5.1",
+    "typescript": "^5.9.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rottingcorpse/opencode-toolprune.git"
+  }
+}

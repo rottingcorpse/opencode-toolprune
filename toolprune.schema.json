@@ -1,0 +1,65 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://raw.githubusercontent.com/rottingcorpse/opencode-toolprune/main/toolprune.schema.json",
+  "title": "opencode-toolprune policy",
+  "description": "Per-project tool-pruning policy, read by the opencode-toolprune plugin at .opencode/toolprune.json. The plugin validates strictly: unrecognised keys are errors, not defaults.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "Optional editor hint pointing at this schema."
+    },
+    "mode": {
+      "type": "string",
+      "enum": ["auto", "propose", "off"],
+      "default": "auto",
+      "description": "auto: the plugin writes its own proposals into `enforce` once the evidence forms and the project has been idle for thresholds.quietMinutes. propose: proposals wait for `opencode-toolprune apply`. off: nothing is enforced, evidence still accrues."
+    },
+    "enforce": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "uniqueItems": true,
+      "default": [],
+      "description": "Tool ids removed from every outgoing model call. Written by auto-apply or `opencode-toolprune apply`; enforced whoever wrote it. Protected tools (builtin work surface, `protected` patterns, anything ever used) are refused here."
+    },
+    "protected": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "uniqueItems": true,
+      "default": [],
+      "description": "Extra never-prune entries: exact tool ids or `*`/`?` globs (e.g. \"mcp__github__*\"). On top of the builtin protected set."
+    },
+    "thresholds": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Evidence thresholds, mirroring TokenEconomizer's toolprune_* settings. Omitted keys keep their defaults.",
+      "properties": {
+        "evidence": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 10,
+          "description": "Unused prompts a tool must stay unused through (TE toolprune_evidence)."
+        },
+        "minSessions": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 2,
+          "description": "...across at least this many sessions (TE toolprune_min_sessions)."
+        },
+        "sessions": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 5,
+          "description": "...or, however short, through this many sessions (TE toolprune_sessions)."
+        },
+        "quietMinutes": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 60,
+          "description": "How long the project must be idle before auto-apply writes (TE toolprune_quiet_minutes)."
+        }
+      }
+    }
+  }
+}
