@@ -231,4 +231,5 @@ docs/            DESIGN.md (how it works), TOKENECONOMIZER.md (integration contr
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT — see [LICENSE](LICENSE). Versioning follows [semver](https://semver.org/); release notes
+in [CHANGELOG.md](CHANGELOG.md).

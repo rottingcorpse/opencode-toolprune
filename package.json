@@ -25,6 +25,7 @@
     "bin",
     "toolprune.schema.json",
     "README.md",
+    "CHANGELOG.md",
     "LICENSE",
     "docs"
   ],
